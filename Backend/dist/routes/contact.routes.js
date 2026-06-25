@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { createContact, getContacts, getContactById, updateContact, deleteContact, } from '../controllers/contact.controller.js';
+import { authenticateToken } from '../middleware/auth.js';
+const router = Router();
+router.use(authenticateToken);
+router.post('/', createContact);
+router.get('/', getContacts);
+router.get('/:id', getContactById);
+router.put('/:id', updateContact);
+router.delete('/:id', deleteContact);
+export default router;
